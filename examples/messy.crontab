@@ -1,0 +1,38 @@
+# 示例：一份问题百出的用户 crontab，用来演示 cronxray 的各项检查。
+# 运行：cronxray check examples/messy.crontab
+MAILTO = ops
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+SHELL=/bin/bash
+
+# 没有重定向输出（CRON002）
+0 2 * * * /opt/backup/backup.sh --full
+
+# 不是绝对路径，依赖 cron 的 PATH（CRON004）
+*/5 * * * * python3 /opt/app/healthcheck.py
+
+# date +%Y%m%d 里的 % 没有转义（CRON006）
+0 3 * * * /opt/backup/rotate.sh --stamp $(date +%Y%m%d) >/var/log/rotate.log 2>&1
+
+# 行尾注释会变成命令参数（CRON007）
+30 4 * * * /opt/clean/tmp.sh --older-than 7d >/dev/null 2>&1 # 清理临时文件
+
+# 日与周同时限定，cron 按“或”匹配（CRON016）
+0 9 13 * 5 /opt/report/weekly.sh >/var/log/report.log 2>&1
+
+# 2 月 31 日永远不会到来（CRON010）
+0 0 31 2 * /opt/backup/never.sh >/dev/null 2>&1
+
+# 重复任务（CRON012）
+15 1 * * * /opt/sync/sync.sh >/dev/null 2>&1
+15 1 * * * /opt/sync/sync.sh >/dev/null 2>&1
+
+# 引用的脚本在本机不存在（CRON005）
+0 5 * * * /opt/missing/cleanup.sh >/dev/null 2>&1
+
+# 三个任务挤在 00:00 同一分钟（CRON003）
+0 0 * * * /opt/a/one.sh >/dev/null 2>&1
+0 0 * * * /opt/a/two.sh >/dev/null 2>&1
+0 0 * * * /opt/a/three.sh >/dev/null 2>&1
+
+# 每分钟执行（CRON011）
+* * * * * /opt/monitor/ping.sh >/dev/null 2>&1

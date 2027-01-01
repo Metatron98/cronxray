@@ -1,0 +1,12 @@
+# 示例：有问题的 systemd timer（演示 TIMER002 / TIMER003 / TIMER004 / TIMER005）
+[Unit]
+Description=Broken timer example
+
+[Timer]
+# 9 点与 13 点，但写成错误的表达式（TIMER002）
+OnCalendar=Fri..Mon 99:00
+# 没有 Persistent=true（TIMER004）
+# 没有对应的 broken.service（TIMER003）
+
+[Install]
+# 没写 WantedBy=（TIMER005）

@@ -1,0 +1,36 @@
+name: Bug 报告 / Bug report
+description: 报告误报、漏报或崩溃
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请尽量附上最小可复现的 crontab 或 `.timer` 片段。
+  - type: input
+    id: version
+    attributes:
+      label: cronxray 版本
+      description: "`cronxray --version` 的输出"
+      placeholder: "cronxray 0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python 与操作系统
+      placeholder: "Python 3.11 / Ubuntu 22.04"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现片段
+      description: 最小可复现的 crontab / .timer 内容与执行的命令
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为 vs 实际行为
+    validations:
+      required: true

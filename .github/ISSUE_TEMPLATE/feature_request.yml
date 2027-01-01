@@ -1,0 +1,21 @@
+name: 功能建议 / Feature request
+description: 新规则、新输出格式或易用性改进
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决什么问题
+      description: 描述真实踩过的坑或使用场景
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议的做法
+      description: 比如新增规则 ID、检查逻辑、误报风险
+  - type: textarea
+    id: example
+    attributes:
+      label: 示例输入与期望输出
+      render: bash

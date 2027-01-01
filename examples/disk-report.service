@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly disk report
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/disk-report.sh
+User=ops

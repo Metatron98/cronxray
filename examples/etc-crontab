@@ -1,0 +1,12 @@
+# 示例：系统级 crontab（/etc/crontab 或 /etc/cron.d/backup），多了“用户”一列。
+# 运行：cronxray check --dialect system examples/etc-crontab
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
+
+# 正常条目：有重定向、绝对路径、MAILTO 为空
+0 1 * * * root /usr/local/bin/backup-db.sh >/var/log/backup-db.log 2>&1
+
+# 缺少用户列或字段不足（CRON001）
+*/10 * * * root /usr/local/bin/check.sh >/dev/null 2>&1
+30 2 * * * /usr/local/bin/rotate.sh >/dev/null 2>&1
